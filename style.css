@@ -1,0 +1,18 @@
+.bgCng1{
+    background-color:#172554;
+}
+
+.brandImg{
+    width: 300px;
+    margin-top: -40px;
+}
+.bgCng2{
+ background-color: #F1F5F9; 
+}
+.empTxt{
+    background-color: rgba(128, 128, 128, 0.24);
+    border-radius: 50px;
+    max-width: max-content;
+    text-align: center;
+    margin-top: -60px;
+}
