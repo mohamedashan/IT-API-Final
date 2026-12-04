@@ -15,4 +15,12 @@
     max-width: max-content;
     text-align: center;
     margin-top: -60px;
+    height: fit-content;
+    justify-content: center;
+    align-items: center;
+}
+
+.imgEmp{
+    border-radius: 100px;
+    margin-top: 60px;
 }

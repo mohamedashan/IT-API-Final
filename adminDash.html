@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="admDashstyle.css">
+</head>
+
+<body>
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-md-3 col-lg-2 sidebar">
+
+                <div class="brand">
+                    Orbit<span>C6</span>
+                    <small>PeopleDesk</small>
+                </div>
+
+                <hr>
+
+                <p class="menu-title">MAIN MENU</p>
+
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#employees">Employees</a>
+                <a href="#departments">Departments</a>
+                <a href="#leaves">Leave Management</a>
+
+                <p class="menu-title mt-4">SETTINGS</p>
+
+                <a href="#settings">Settings</a>
+                <a onclick="sendBack()" href="#logout">Logout</a>
+
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-md-9 col-lg-10 main-content">
+
+                <!-- DASHBOARD -->
+                <section id="dashboard">
+
+                    <h4>Dashboard Overview</h4>
+                    <p class="text-secondary">
+                        Here's what's happening in your organization.
+                    </p>
+
+                    <!-- STATISTICS -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <p>Total Employees</p>
+                                <h2>125</h2>
+                                <small class="text-success">Active workforce</small>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <p>Departments</p>
+                                <h2>08</h2>
+                                <small class="text-primary">Organization units</small>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <p>Pending Leaves</p>
+                                <h2>12</h2>
+                                <small class="text-warning">Need attention</small>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <p>Approved Leaves</p>
+                                <h2>24</h2>
+                                <small class="text-success">This month</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EMPLOYEES -->
+                <section id="employees" class="mb-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5>Recent Employees</h5>
+                            <small class="text-secondary">Recently added employees</small>
+                        </div>
+
+
+                        <a class="text-white btn btn-primary btn-sm" href="addEmp.html">+ Add Employee</a>
+
+                    </div>
+
+                    <div class="card section-card">
+                        <div class="card-body">
+
+                            <input type="text" id="employeeSearch" class="form-control mb-3"
+                                placeholder="Search employees...">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover" id="employeeTable">
+
+                                    <thead>
+                                        <tr>
+                                            <th>EMPLOYEE</th>
+                                            <th>DEPARTMENT</th>
+                                            <th>POSITION</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="profile-circle">JD</div>
+                                                    <div>
+                                                        <strong>John David</strong>
+                                                        <small class="d-block text-secondary">EMP001</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>IT Department</td>
+                                            <td>Developer</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="profile-circle">SM</div>
+                                                    <div>
+                                                        <strong>Sarah Miller</strong>
+                                                        <small class="d-block text-secondary">EMP002</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>HR Department</td>
+                                            <td>HR Manager</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="profile-circle">MJ</div>
+                                                    <div>
+                                                        <strong>Michael James</strong>
+                                                        <small class="d-block text-secondary">EMP003</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Finance</td>
+                                            <td>Accountant</td>
+                                            <td><span class="badge bg-secondary">Inactive</span></td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- LEAVE REQUESTS -->
+                <section id="leaves">
+
+                    <h5>Leave Requests</h5>
+                    <p class="text-secondary">
+                        Review employee leave applications.
+                    </p>
+
+                    <div class="card section-card">
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover">
+
+                                    <thead>
+                                        <tr>
+                                            <th>EMPLOYEE</th>
+                                            <th>LEAVE TYPE</th>
+                                            <th>DATE</th>
+                                            <th>STATUS</th>
+                                            <th>ACTION</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="leaveTable">
+
+                                        <tr>
+                                            <td>John David</td>
+                                            <td>Annual Leave</td>
+                                            <td>10 Dec 2026</td>
+                                            <td>
+                                                <span class="badge bg-warning text-dark status">
+                                                    Pending
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-success btn-sm"
+                                                    onclick="updateLeave(this, 'Approved')">
+                                                    Approve
+                                                </button>
+
+                                                <button class="btn btn-danger btn-sm"
+                                                    onclick="updateLeave(this, 'Rejected')">
+                                                    Reject
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Sarah Miller</td>
+                                            <td>Sick Leave</td>
+                                            <td>12 Dec 2026</td>
+                                            <td>
+                                                <span class="badge bg-warning text-dark status">
+                                                    Pending
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-success btn-sm"
+                                                    onclick="updateLeave(this, 'Approved')">
+                                                    Approve
+                                                </button>
+
+                                                <button class="btn btn-danger btn-sm"
+                                                    onclick="updateLeave(this, 'Rejected')">
+                                                    Reject
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <footer class="text-center mt-4">
+                    © 2026 OrbitC6 | PeopleDesk
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
