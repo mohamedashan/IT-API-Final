@@ -1,254 +1,192 @@
-//serching names
 
+let employeeList = [];
+
+// Load employees
+function loadEmp() {
+    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployees")
+        .then(res => res.json())
+        .then(data => {
+            let tbody = document.querySelector("#employeeTable tbody");
+            tbody.innerHTML = "";
+
+            employeeList = data.data ;
+
+            employeeList.forEach(emp => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${emp.employeeName}</td>
+                        <td>${emp.deptName}</td>
+                        <td>${emp.deptId}</td>
+                        <td>${emp.role}</td>
+                        <td>${emp.contactNo}</td>
+                        <td>${emp.emailId}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="editEmployee(${emp.employeeId})">
+                                Edit
+                            </button>
+
+                            <button class="btn btn-danger btn-sm"
+                                onclick="deleteEmployee(${emp.employeeId})">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("empCount").innerText = employeeList.length;
+        })
+        .catch(error => console.log(error));
+}
+
+
+// Search employees
 document.getElementById("employeeSearch").addEventListener("keyup", function () {
-
-    let searchValue = this.value.toLowerCase();
-
+    let search = this.value.toLowerCase();
     let rows = document.querySelectorAll("#employeeTable tbody tr");
 
-    rows.forEach(function (row) {
-
-        let employeeData = row.innerText.toLowerCase();
-
-        if (employeeData.includes(searchValue)) {
+    rows.forEach(row => {
+        if (row.innerText.toLowerCase().includes(search)) {
             row.style.display = "";
         } else {
             row.style.display = "none";
         }
-
     });
-
 });
 
-//leave request
-
-function updateLeave(button, decision) {
-
-    let row = button.closest("tr");
-
-    let status = row.querySelector(".status");
-
-    status.innerText = decision;
-
-    if (decision === "Approved") {
-        status.className = "badge bg-success status";
-    } else {
-        status.className = "badge bg-danger status";
-    }
-
-
-    let buttons = row.querySelectorAll("button");
-
-    buttons.forEach(function (btn) {
-        btn.disabled = true;
-    });
-
-}
-
-function signIn() {
-    let username = document.getElementById("userName").value
-    let password = document.getElementById("passWord").value
-
-    if (username === "admin" && password === "admin1234") {
-        window.location.href = "adminDash.html";
-    } else {
-
-    }
-}
-
-function sendBack() {
-    window.location.href = "index.html";
-}
-
-function loadEmp() {
-    const tbody = document.querySelector("#employeeTable tbody");
-    let inc = 0;
-
-    fetch("")
+function loadDepartments() {
+    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/GetDepartments")
         .then(res => res.json())
         .then(data => {
-            tbody.innerHTML = "";
+            let department = document.getElementById("deptId");
+            let deptCount = 0;
 
-            if (data.result) {
-                data.data.forEach(emp => {
-                    inc+=1;
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>
-                                <strong>${emp.employeeName}</strong>
-                                <small class="d-block text-secondary">${emp.email}</small>
-                            </td>
-                            <td>${emp.deptName }</td>
-                            <td>${emp.deptId }</td>
-                            <td>${emp.role}</td>
-                            <td>${emp.contactNo }</td>
-                            <td>${emp.emailId}</td>
-                        </tr>
-                    `;
-                });
-            }
-            document.getElementById("empCount").innerHTML = `${inc}`;
+            department.innerHTML = '<option value="">Select Department</option>';
+
+            data.data.forEach(dept => {
+                deptCount+=1;
+                department.innerHTML += `
+                    <option value="${dept.deptId}">
+                        ${dept.deptName}
+                    </option>
+                `;
+            });
+            document.getElementById("setDept").innerHTML=`${deptCount}`
         })
-        .catch(err => console.error(err));
+        .catch(error => console.log(error));
 }
 
 
-const employeeForm = document.getElementById("employeeForm");
-const departmentSelect = document.getElementById("deptId");
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
 
-// Load Departments
-fetch("")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Failed to load departments");
-        }
+function openAddEmployee() {
+    document.getElementById("employeeForm").reset();
+    document.getElementById("employeeId").value = 0;
 
-        return response.json();
-    })
-    .then(data => {
-
-        departmentSelect.innerHTML =
-            '<option value="">Select Department</option>';
-
-        
-        data.data.forEach(dept => {
-
-            const option = document.createElement("option");
-
-            option.value = dept.deptId;
-            option.textContent = dept.deptName;
-
-            departmentSelect.appendChild(option);
-        });
-
-    })
-    .catch(error => {
-
-        console.log(error);
-
-        departmentSelect.innerHTML =
-            '<option value="">Failed to load departments</option>';
-
-    });
+    document.getElementById("modalTitle").innerText = "Add Employee";
+    document.getElementById("submitBtn").innerText = "Save Employee";
+    document.getElementById("password").required = true;
+}
 
 
-// Add Employee
-employeeForm.addEventListener("submit", function(event) {
+function editEmployee(id) {
+    let emp = employeeList.find(employee => employee.employeeId == id);
 
-    event.preventDefault();
+    if (emp) {
+        document.getElementById("employeeId").value = emp.employeeId;
+        document.getElementById("employeeName").value = emp.employeeName;
+        document.getElementById("contactNo").value = emp.contactNo;
+        document.getElementById("emailId").value = emp.emailId;
+        document.getElementById("deptId").value = emp.deptId;
+        document.getElementById("gender").value = emp.gender;
+        document.getElementById("role").value = emp.role;
 
-    const employeeData = {
+        document.getElementById("password").value = "";
+        document.getElementById("password").required = false;
 
-        employeeId: 0,
+        document.getElementById("modalTitle").innerText = "Update Employee";
+        document.getElementById("submitBtn").innerText = "Update Employee";
 
+        new bootstrap.Modal(document.getElementById("addEmployeeModal")).show();
+    }
+}
+
+
+document.getElementById("employeeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let id = document.getElementById("employeeId").value;
+
+    let employee = {
+        employeeId: Number(id),
         employeeName: document.getElementById("employeeName").value,
-
         contactNo: document.getElementById("contactNo").value,
-
         emailId: document.getElementById("emailId").value,
-
-        deptId: Number(departmentSelect.value),
-
+        deptId: Number(document.getElementById("deptId").value),
         password: document.getElementById("password").value,
-
         gender: document.getElementById("gender").value,
-
         role: document.getElementById("role").value
-
     };
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Saving...";
+    let url = "https://api.freeprojectapi.com/api/EmployeeLeave/CreateEmployee";
+    let method = "POST";
 
-    fetch("", {
+    if (id != 0) {
+        url = "https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee";
+        method = "PUT";
+    }
 
-        method: "POST",
-
+    fetch(url, {
+        method: method,
         headers: {
-            "Accept": "application/json, text/plain, */*",
+            "Accept": "application/json",
             "Content-Type": "application/json"
         },
-
-        body: JSON.stringify(employeeData)
-
+        body: JSON.stringify(employee)
     })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || "Operation completed");
 
-    .then(response => {
+            loadEmp();
 
-        if (!response.ok) {
-            throw new Error("Failed to add employee");
-        }
+            document.getElementById("employeeForm").reset();
+            document.getElementById("employeeId").value = 0;
 
-        return response.text();
-
-    })
-
-    .then(result => {
-
-        console.log(result);
-
-        let data = {};
-
-        try {
-            data = JSON.parse(result);
-        } catch (error) {
-            data = {};
-        }
-
-        if (data.result === false) {
-
-            message.innerHTML = `
-                <div class="alert alert-danger">
-                    ${data.message || "Failed to add employee!"}
-                </div>
-            `;
-
-            return;
-        }
-
-        message.innerHTML = `
-            <div class="alert alert-success">
-                Employee added successfully!
-            </div>
-        `;
-
-        employeeForm.reset();
-
-        setTimeout(function() {
-
-            const modal = bootstrap.Modal.getInstance(
+            bootstrap.Modal.getInstance(
                 document.getElementById("addEmployeeModal")
-            );
-
-            modal.hide();
-
-            message.innerHTML = "";
-
-        }, 1000);
-
-    })
-
-    .catch(error => {
-
-        console.log(error);
-
-        message.innerHTML = `
-            <div class="alert alert-danger">
-                Something went wrong!
-            </div>
-        `;
-
-    })
-
-    .finally(function() {
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Save Employee";
-
-    });
-
+            ).hide();
+        })
+        .catch(error => {
+            console.log(error);
+            alert("Something went wrong!");
+        });
 });
 
+
+
+function deleteEmployee(id) {
+    if (confirm("Are you sure you want to delete this employee?")) {
+
+        fetch("https://api.freeprojectapi.com/api/EmployeeLeave/DeleteEmployee?employeeId=" + id, {
+            method: "DELETE",
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+            .then(res => res.text())
+            .then(data => {
+                alert("Employee deleted!");
+                loadEmp();
+            })
+            .catch(error => {
+                console.log(error);
+                alert("Delete failed!");
+            });
+    }
+}
+
+
+
 loadEmp();
+loadDepartments();
