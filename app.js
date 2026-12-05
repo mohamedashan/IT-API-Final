@@ -1,6 +1,16 @@
 
 let employeeList = [];
 
+// Sign in
+function signIn(){
+    let passWord = document.getElementById("passWord").value
+    let userName = document.getElementById("userName").value
+
+    if (userName === "admin" && passWord === "admin1234") {
+        window.location.href = "adminDash.html";
+    }
+}
+
 // Load employees
 function loadEmp() {
     fetch("https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployees")
@@ -104,7 +114,7 @@ function editEmployee(id) {
         document.getElementById("password").value = "";
         document.getElementById("password").required = false;
 
-        document.getElementById("modalTitle").innerText = "Update Employee";
+       
         document.getElementById("submitBtn").innerText = "Update Employee";
 
         new bootstrap.Modal(document.getElementById("addEmployeeModal")).show();
